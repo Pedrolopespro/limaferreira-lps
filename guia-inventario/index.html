@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia do Inventário gratuito | Lima Ferreira Advogados</title>
+  <meta name="description" content="Baixe gratuitamente o guia prático do inventário: caminhos, documentos, prazos e custos explicados em linguagem simples pelo Lima Ferreira Advogados.">
+  <meta name="theme-color" content="#0E2A47">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Guia do Inventário gratuito | Lima Ferreira Advogados">
+  <meta property="og:description" content="Passo a passo, documentos, prazos e custos do inventário em linguagem simples. Baixe o PDF gratuito.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E2A47'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23C9A15B'%3ELF%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!--
+    Pixel / Tag Manager: cole aqui o código do Meta Pixel e/ou Google Tag
+    quando for rodar anúncios. O script.js já dispara o evento de Lead
+    (fbq 'Lead', gtag/dataLayer 'generate_lead') após cada cadastro.
+  -->
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#topo" aria-label="Lima Ferreira Advogados">
+        <span class="brand__name">Lima Ferreira</span>
+        <span class="brand__tag">Advogados</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+
+    <!-- HERO + FORMULÁRIO -->
+    <section class="hero">
+      <div class="container hero__grid">
+
+        <div class="hero__copy">
+          <p class="eyebrow">Guia gratuito em PDF</p>
+          <h1>Guia prático do inventário: entenda o passo a passo e evite erros que atrasam a herança</h1>
+          <p class="lead">Um material do Lima Ferreira Advogados, em linguagem simples, para quem precisa abrir ou acompanhar um inventário. Preencha seus dados e baixe o PDF na hora.</p>
+
+          <ul class="checks">
+            <li>Gratuito e sem compromisso</li>
+            <li>Download liberado na própria página</li>
+            <li>Sem “juridiquês”: do jeito que a família precisa entender</li>
+          </ul>
+        </div>
+
+        <div class="hero__form" id="formulario">
+          <div class="card">
+
+            <!-- Estado 1: formulário -->
+            <div id="form-view">
+              <h2 class="card__title">Baixe o guia gratuito</h2>
+              <p class="card__sub">Preencha para liberar o download.</p>
+
+              <form id="lead-form" novalidate>
+                <div class="field">
+                  <label for="name">Seu nome</label>
+                  <input id="name" name="name" type="text" autocomplete="name" maxlength="100"
+                         placeholder="Como podemos te chamar?" required
+                         aria-describedby="name-error">
+                  <p class="field__error" id="name-error" aria-live="polite" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label for="whatsapp">WhatsApp (com DDD)</label>
+                  <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national"
+                         placeholder="(11) 91234-5678" required
+                         aria-describedby="whatsapp-error">
+                  <p class="field__error" id="whatsapp-error" aria-live="polite" hidden></p>
+                </div>
+
+                <!-- Isca anti-robô: usuários reais nunca veem nem preenchem. -->
+                <div class="hp" aria-hidden="true">
+                  <label>Não preencha este campo
+                    <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+                  </label>
+                </div>
+
+                <div class="field field--check">
+                  <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+                  <label for="consent">Concordo em ser contatado(a) pelo Lima Ferreira Advogados via WhatsApp sobre o conteúdo do guia. Meus dados serão usados apenas para essa finalidade e não serão vendidos.</label>
+                  <p class="field__error" id="consent-error" aria-live="polite" hidden></p>
+                </div>
+
+                <p class="form-error" id="form-error" role="alert" hidden></p>
+
+                <button type="submit" class="btn btn--primary btn--block" id="submit-btn">
+                  <span class="btn__label">Liberar meu guia</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Estado 2: sucesso -->
+            <div id="success-view" class="success" hidden>
+              <svg class="success__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/>
+                <path d="M14 25l7 7 13-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h2 class="card__title" id="success-title" tabindex="-1">Pronto, <span id="success-name"></span>! Seu guia está liberado.</h2>
+              <p class="card__sub">Clique no botão para baixar o PDF. Guarde o arquivo no celular para consultar quando precisar.</p>
+
+              <a id="download-btn" class="btn btn--primary btn--block" href="assets/guia-inventario.pdf" download>
+                Baixar o guia (PDF)
+              </a>
+
+              <a id="whatsapp-btn" class="btn btn--whatsapp btn--block" href="#" target="_blank" rel="noopener" hidden>
+                Tirar uma dúvida pelo WhatsApp
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTEÚDO DO GUIA -->
+    <section class="section" aria-labelledby="conteudo-title">
+      <div class="container">
+        <h2 class="section__title" id="conteudo-title">O que você vai encontrar no guia</h2>
+        <p class="section__sub">Os pontos que mais geram dúvida (e atraso) em um inventário, explicados de forma objetiva.</p>
+
+        <ol class="topics">
+          <li class="topic">
+            <span class="topic__num" aria-hidden="true">01</span>
+            <h3>O que é o inventário</h3>
+            <p>Por que ele é necessário depois de um falecimento e o que acontece com os bens enquanto ele não é feito.</p>
+          </li>
+          <li class="topic">
+            <span class="topic__num" aria-hidden="true">02</span>
+            <h3>Judicial ou em cartório</h3>
+            <p>Quando o inventário pode ser feito de forma extrajudicial e quando é preciso ir à Justiça.</p>
+          </li>
+          <li class="topic">
+            <span class="topic__num" aria-hidden="true">03</span>
+            <h3>Documentos necessários</h3>
+            <p>A lista do que reunir antes de começar, para não perder tempo com idas e vindas.</p>
+          </li>
+          <li class="topic">
+            <span class="topic__num" aria-hidden="true">04</span>
+            <h3>Prazos</h3>
+            <p>Os prazos legais e as consequências de deixar o inventário para depois.</p>
+          </li>
+          <li class="topic">
+            <span class="topic__num" aria-hidden="true">05</span>
+            <h3>Impostos e custos</h3>
+            <p>Quais despesas costumam existir (como o ITCMD, taxas e honorários) e como se planejar.</p>
+          </li>
+          <li class="topic">
+            <span class="topic__num" aria-hidden="true">06</span>
+            <h3>Erros comuns</h3>
+            <p>Os equívocos mais frequentes que travam a partilha e geram conflito na família.</p>
+          </li>
+        </ol>
+
+        <p class="section__cta">
+          <a class="btn btn--primary" href="#formulario" data-scroll-to-form>Quero receber o guia</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--alt" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <h2 class="section__title" id="faq-title">Perguntas frequentes</h2>
+
+        <div class="faq">
+          <details>
+            <summary>O guia é realmente gratuito?</summary>
+            <p>Sim. Basta informar seu nome e WhatsApp para liberar o download do PDF. Não há cobrança nem compromisso de contratação.</p>
+          </details>
+          <details>
+            <summary>Por que vocês pedem meu WhatsApp?</summary>
+            <p>Para que o escritório possa entrar em contato caso você queira tirar dúvidas sobre o conteúdo do guia. Seus dados são usados apenas para essa finalidade, em conformidade com a LGPD, e não são vendidos.</p>
+          </details>
+          <details>
+            <summary>Vou receber o PDF por e-mail?</summary>
+            <p>Não. O botão de download aparece na própria página, logo depois que você envia o formulário.</p>
+          </details>
+          <details>
+            <summary>O guia substitui uma consulta com advogado?</summary>
+            <p>Não. O material é informativo e apresenta o tema de forma geral. Cada família e cada herança têm particularidades que exigem análise individual.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final-cta">
+      <div class="container">
+        <h2>Organize o inventário com informação de qualidade</h2>
+        <p>Baixe o guia gratuito e entenda por onde começar.</p>
+        <a class="btn btn--gold" href="#formulario" data-scroll-to-form>Baixar o guia gratuito</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__legal">Este material tem caráter exclusivamente informativo e não substitui a consulta a um advogado. Cada caso possui particularidades que exigem análise individual.</p>
+      <!-- TODO: incluir aqui a identificação exigida pela OAB (nome do(s) advogado(s) responsável(is) e nº de inscrição/UF). -->
+      <p class="site-footer__copy">&copy; <span id="year">2026</span> Lima Ferreira Advogados. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

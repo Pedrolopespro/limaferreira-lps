@@ -1,0 +1,77 @@
+# LPs — Lima Ferreira Advogados
+
+Repositório das landing pages do escritório. Cada LP é uma pasta independente
+(HTML/CSS/JS puro, sem build) e pode ser publicada em qualquer hospedagem estática.
+
+```
+guia-inventario/     LP de captura: PDF "Guia do Inventário" em troca de nome + WhatsApp
+  index.html         página
+  style.css          visual (cores e fontes nas variáveis do topo)
+  script.js          validação, máscara do WhatsApp, envio e liberação do PDF
+  config.js          ÚNICO arquivo a editar para colocar no ar
+  assets/            coloque aqui o PDF (guia-inventario.pdf)
+apps-script/
+  Code.gs            código do Google Apps Script que grava os leads na planilha
+```
+
+## Como a LP funciona
+
+1. A pessoa preenche **nome** e **WhatsApp** e aceita o contato.
+2. A página envia os dados ao Google Apps Script, que grava uma linha na planilha.
+3. Só depois do envio aparece o botão **Baixar o guia (PDF)** (e, se configurado, um botão para falar no WhatsApp do escritório).
+
+Colunas gravadas: Data/Hora · Nome · WhatsApp · Abrir conversa (link `wa.me`) · Página · utm_source · utm_medium · utm_campaign · utm_content.
+Os `utm_*` vêm da URL do anúncio (ex.: `.../guia-inventario/?utm_source=meta&utm_campaign=inventario`).
+
+## Colocar no ar
+
+### 1. Conectar a planilha (Google Apps Script)
+
+1. Abra a planilha de leads → **Extensões → Apps Script**.
+2. Apague o código que vier de exemplo, cole todo o conteúdo de `apps-script/Code.gs` e salve.
+3. **Implantar → Nova implantação → ⚙ → App da Web**
+   - *Executar como:* **Eu**
+   - *Quem pode acessar:* **Qualquer pessoa**
+4. Clique em **Implantar**, autorize o acesso à planilha quando o Google pedir e copie a **URL do app da Web** (termina em `/exec`).
+5. Teste: abra essa URL numa **janela anônima**. Deve aparecer `{"ok":true,"service":"leads-lima-ferreira"}`.
+   Se aparecer uma tela de login do Google, o acesso não está como "Qualquer pessoa" — o formulário **não** vai gravar os leads.
+
+> Se alterar o `Code.gs` depois, é preciso **Implantar → Gerenciar implantações → ✏ → Versão: Nova versão**; salvar o código não basta.
+
+### 2. Configurar a LP
+
+Edite `guia-inventario/config.js`:
+
+- `APPS_SCRIPT_URL`: cole a URL `/exec` do passo anterior.
+- `WHATSAPP_NUMBER`: número do escritório com DDI+DDD, só dígitos (ex.: `5511999998888`). Vazio = o botão de WhatsApp some.
+- `PDF_PATH` / `PDF_FILENAME`: já apontam para `assets/guia-inventario.pdf`.
+
+### 3. Adicionar o PDF e publicar
+
+1. Salve o PDF como `guia-inventario/assets/guia-inventario.pdf`.
+2. Publique o repositório em Netlify, Cloudflare Pages, Vercel ou GitHub Pages (sem comando de build, pasta de publicação = raiz). A LP ficará em `seudominio.com/guia-inventario/`.
+3. Faça **um cadastro de teste** na página publicada e confira se a linha apareceu na planilha.
+
+### Testar localmente
+
+```bash
+python3 -m http.server 8000
+```
+
+Abra `http://localhost:8000/guia-inventario/`. Com `APPS_SCRIPT_URL` vazia, o envio é **simulado** (só em localhost) para você ver o fluxo completo. Em produção, URL vazia mostra erro ao visitante — de propósito, para nunca perder lead em silêncio.
+
+## Atenção: privacidade (LGPD)
+
+- A planilha guarda dados pessoais. Ela **não deve** ficar como "qualquer pessoa com o link pode editar". No Google Drive: **Compartilhar → Acesso geral → Restrito**, e adicione só quem do escritório precisa ver. O Apps Script continua gravando normalmente, porque roda como dono da planilha.
+- O PDF fica numa URL pública: quem souber o endereço baixa sem preencher o formulário. É o padrão de uma isca digital simples; se precisar de controle rígido, o caminho é servir o arquivo por link temporário.
+- Recomenda-se publicar uma **Política de Privacidade** e linká-la no formulário.
+- Publicidade de advogados é regulada pela OAB (Provimento 205/2021): mantenha o tom informativo, sem promessa de resultado. O rodapé já traz o aviso de caráter informativo; falta incluir a identificação do(s) advogado(s) responsável(is) com nº da OAB (há um `TODO` no `index.html`).
+
+## Medição de anúncios
+
+Cole o Meta Pixel e/ou a tag do Google no `<head>` de `index.html` (há um comentário marcando o lugar).
+Ao concluir o cadastro, `script.js` já dispara o evento de Lead (`fbq('track','Lead')`, `gtag('event','generate_lead')` e `dataLayer`), sem enviar dados pessoais.
+
+## Criar outra LP
+
+Copie a pasta `guia-inventario/` com outro nome, ajuste textos, `LP_ID` e `PDF_PATH` no `config.js`. O mesmo `Code.gs`/planilha serve para todas: a coluna **Página** mostra de qual LP veio cada lead.
