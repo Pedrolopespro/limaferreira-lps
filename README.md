@@ -113,7 +113,7 @@ Ele **mede cada página** e se recusa a gerar o PDF se algum texto ultrapassar a
 - A planilha guarda dados pessoais. Ela **não deve** ficar como "qualquer pessoa com o link pode editar". No Google Drive: **Compartilhar → Acesso geral → Restrito**, e adicione só quem do escritório precisa ver. O Apps Script continua gravando normalmente, porque roda como dono da planilha.
 - O PDF fica numa URL pública: quem souber o endereço baixa sem preencher o formulário. É o padrão de uma isca digital simples; se precisar de controle rígido, o caminho é servir o arquivo por link temporário.
 - Recomenda-se publicar uma **Política de Privacidade** e linká-la no formulário.
-- Publicidade de advogados é regulada pela OAB (Provimento 205/2021): mantenha o tom informativo, sem promessa de resultado. O rodapé já traz o aviso de caráter informativo; falta incluir a identificação do(s) advogado(s) responsável(is) com nº da OAB (há um `TODO` no `index.html`).
+- Publicidade de advogados é regulada pela OAB (Provimento 205/2021): mantenha o tom informativo, sem promessa de resultado. O rodapé já traz o aviso de caráter informativo e a identificação da responsável (Luana Lima, OAB/DF 28.708); para trocar ou acrescentar advogados, edite `.site-footer__oab` no `index.html`.
 
 ## Medição de anúncios
 

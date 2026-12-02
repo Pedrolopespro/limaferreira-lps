@@ -413,3 +413,4 @@ p { margin: 0; }
 }
 .site-footer__logo { display: block; height: 34px; width: auto; margin: 0 auto 18px; opacity: .92; }
 .site-footer__legal { max-width: 70ch; margin: 0 auto 10px; }
+.site-footer__oab { margin: 0 auto 10px; color: rgba(255, 255, 255, .9); font-weight: 600; }
