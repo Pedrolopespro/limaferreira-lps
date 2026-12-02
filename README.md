@@ -4,6 +4,7 @@ Repositório das landing pages do escritório. Cada LP é uma pasta independente
 (HTML/CSS/JS puro, sem build) e pode ser publicada em qualquer hospedagem estática.
 
 ```
+brand/               logos e favicons do escritório (compartilhados por todas as LPs)
 guia-inventario/     LP de captura: PDF "Guia do Inventário" em troca de nome + WhatsApp
   index.html         página
   style.css          visual (cores e fontes nas variáveis do topo)
@@ -49,7 +50,7 @@ Edite `guia-inventario/config.js`:
 ### 3. Adicionar o PDF e publicar
 
 1. Salve o PDF como `guia-inventario/assets/guia-inventario.pdf`.
-2. Publique o repositório em Netlify, Cloudflare Pages, Vercel ou GitHub Pages (sem comando de build, pasta de publicação = raiz). A LP ficará em `seudominio.com/guia-inventario/`.
+2. Publique o repositório em Netlify, Cloudflare Pages, Vercel ou GitHub Pages (sem comando de build, pasta de publicação = **raiz do repositório**, pois as LPs usam os logos da pasta `brand/`). A LP ficará em `seudominio.com/guia-inventario/`.
 3. Faça **um cadastro de teste** na página publicada e confira se a linha apareceu na planilha.
 
 ### Testar localmente
@@ -74,4 +75,4 @@ Ao concluir o cadastro, `script.js` já dispara o evento de Lead (`fbq('track','
 
 ## Criar outra LP
 
-Copie a pasta `guia-inventario/` com outro nome, ajuste textos, `LP_ID` e `PDF_PATH` no `config.js`. O mesmo `Code.gs`/planilha serve para todas: a coluna **Página** mostra de qual LP veio cada lead.
+Copie a pasta `guia-inventario/` com outro nome, ajuste textos, `LP_ID` e `PDF_PATH` no `config.js` (os logos já vêm de `../brand/`). O mesmo `Code.gs`/planilha serve para todas: a coluna **Página** mostra de qual LP veio cada lead.
