@@ -14,7 +14,7 @@ window.LP_CONFIG = {
 
   // WhatsApp do escritório: DDI + DDD + número, só dígitos (ex.: 5511999998888).
   // Deixe vazio para esconder o botão "Falar no WhatsApp" da tela final.
-  WHATSAPP_NUMBER: '',
+  WHATSAPP_NUMBER: '5561998344706',
   WHATSAPP_MESSAGE: 'Olá! Baixei o guia do inventário e gostaria de tirar uma dúvida.',
 
   // Identificador desta LP (vai para a coluna "Página" da planilha).

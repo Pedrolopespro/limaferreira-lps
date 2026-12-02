@@ -1,0 +1,11 @@
+{
+  "name": "guia-pdf",
+  "private": true,
+  "description": "Gera o PDF do guia 'Inventário na prática' (formato celular) — Lima Ferreira Advogados",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

@@ -349,7 +349,21 @@ p { margin: 0; }
 .topic p { margin-top: 8px; color: var(--muted); font-size: .96rem; }
 
 @media (min-width: 640px) { .topics { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .topics { grid-template-columns: repeat(3, 1fr); } }
+
+.contents { display: grid; gap: 28px; margin-top: 32px; align-items: start; }
+.contents .topics { margin-top: 0; }
+.contents__cover {
+  justify-self: center;
+  width: min(260px, 72%);
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 22px 44px -22px rgba(15, 51, 73, .55);
+}
+.contents__extra { margin-top: 18px; color: var(--muted); font-size: .95rem; }
+@media (min-width: 900px) {
+  .contents { grid-template-columns: 260px 1fr; gap: 44px; }
+  .contents__cover { position: sticky; top: 24px; width: 260px; }
+}
 
 /* ---------- FAQ ---------- */
 .faq { margin-top: 28px; border-top: 1px solid var(--line); }
@@ -397,5 +411,5 @@ p { margin: 0; }
   font-size: .82rem;
   text-align: center;
 }
-.site-footer__logo { display: block; height: 34px; width: auto; margin: 0 auto 18px; filter: brightness(0) invert(1); opacity: .92; }
+.site-footer__logo { display: block; height: 34px; width: auto; margin: 0 auto 18px; opacity: .92; }
 .site-footer__legal { max-width: 70ch; margin: 0 auto 10px; }

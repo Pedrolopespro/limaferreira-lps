@@ -5,15 +5,18 @@ Repositório das landing pages do escritório. Cada LP é uma pasta independente
 
 ```
 brand/               logos e favicons do escritório (compartilhados por todas as LPs)
-guia-inventario/     LP de captura: PDF "Guia do Inventário" em troca de nome + WhatsApp
+guia-inventario/     LP de captura: PDF "Inventário na prática" em troca de nome + WhatsApp
   index.html         página
   style.css          visual (cores e fontes nas variáveis do topo)
   script.js          validação, máscara do WhatsApp, envio e liberação do PDF
   config.js          ÚNICO arquivo a editar para colocar no ar
-  assets/            coloque aqui o PDF (guia-inventario.pdf)
+  assets/            guia-inventario.pdf (entregue na LP) e capa-guia.jpg (vista na LP)
+guia-pdf/            código-fonte do PDF (21 páginas, formato celular) — veja abaixo
 apps-script/
   Code.gs            código do Google Apps Script que grava os leads na planilha
 ```
+
+Fontes: **Raleway** (títulos) e **Inter** (texto), ambas sem serifa, na LP e no PDF.
 
 ## Como a LP funciona
 
@@ -38,6 +41,8 @@ Os `utm_*` vêm da URL do anúncio (ex.: `.../guia-inventario/?utm_source=meta&u
    Se aparecer uma tela de login do Google, o acesso não está como "Qualquer pessoa" — o formulário **não** vai gravar os leads.
 
 > Se alterar o `Code.gs` depois, é preciso **Implantar → Gerenciar implantações → ✏ → Versão: Nova versão**; salvar o código não basta.
+>
+> Os campos "Executar como: Eu" e "Quem pode acessar: Qualquer pessoa" são obrigatórios. Qualquer outra combinação redireciona para o login do Google e os leads não são gravados.
 
 ### 2. Configurar a LP
 
@@ -47,9 +52,9 @@ Edite `guia-inventario/config.js`:
 - `WHATSAPP_NUMBER`: número do escritório com DDI+DDD, só dígitos (ex.: `5511999998888`). Vazio = o botão de WhatsApp some.
 - `PDF_PATH` / `PDF_FILENAME`: já apontam para `assets/guia-inventario.pdf`.
 
-### 3. Adicionar o PDF e publicar
+### 3. Publicar
 
-1. Salve o PDF como `guia-inventario/assets/guia-inventario.pdf`.
+1. O PDF já está em `guia-inventario/assets/guia-inventario.pdf` (para alterá-lo, veja "Guia em PDF" abaixo).
 2. Publique o repositório em Netlify, Cloudflare Pages, Vercel ou GitHub Pages (sem comando de build, pasta de publicação = **raiz do repositório**, pois as LPs usam os logos da pasta `brand/`). A LP ficará em `seudominio.com/guia-inventario/`.
 3. Faça **um cadastro de teste** na página publicada e confira se a linha apareceu na planilha.
 
@@ -60,6 +65,26 @@ python3 -m http.server 8000
 ```
 
 Abra `http://localhost:8000/guia-inventario/`. Com `APPS_SCRIPT_URL` vazia, o envio é **simulado** (só em localhost) para você ver o fluxo completo. Em produção, URL vazia mostra erro ao visitante — de propósito, para nunca perder lead em silêncio.
+
+## Guia em PDF (`guia-pdf/`)
+
+O PDF "Inventário na prática" é gerado a partir do texto em `guia-pdf/content.js` e do visual em `guia-pdf/guia.css`
+(páginas de 390 × 844 px, tamanho de tela de celular; fontes e logos ficam embutidos).
+
+```bash
+cd guia-pdf
+npm install
+npx playwright install chromium   # só na primeira vez
+npm run build
+```
+
+O comando regenera `guia-inventario/assets/guia-inventario.pdf` e `capa-guia.jpg`.
+Ele **mede cada página** e se recusa a gerar o PDF se algum texto ultrapassar a área útil, então erro de diagramação não chega ao arquivo final.
+
+- Para mudar um texto, edite `content.js` e rode `npm run build`.
+- As páginas marcadas com `novo: true` (visão geral, erros comuns e glossário) foram acrescentadas à diagramação; os demais textos vêm do documento original.
+- O número do WhatsApp dos botões do PDF está em `content.js` (`WHATSAPP_NUMBER`); o da LP está em `guia-inventario/config.js`.
+- Se mudar a quantidade de páginas, atualize "21 páginas" em `guia-inventario/index.html`.
 
 ## Atenção: privacidade (LGPD)
 

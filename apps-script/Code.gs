@@ -107,7 +107,7 @@ function appendLead_(lead) {
     sheet.getRange(1, 1, 1, HEADERS.length)
       .setValues([HEADERS])
       .setFontWeight('bold')
-      .setBackground('#0E2A47')
+      .setBackground('#1E5C7F')
       .setFontColor('#FFFFFF');
     sheet.setFrozenRows(1);
   }
@@ -120,8 +120,13 @@ function appendLead_(lead) {
   // "=IMPORTXML(...)" seja executado como fórmula (injeção de fórmula).
   sheet.getRange(row, 2, 1, 2).setNumberFormat('@').setValues([[lead.name, formatPhone_(lead.digits)]]);
 
-  // Montada só com dígitos já validados, nada digitado pelo usuário.
-  sheet.getRange(row, 4).setFormula('=HYPERLINK("https://wa.me/55' + lead.digits + '","Abrir conversa")');
+  // Link clicável (texto formatado, não fórmula): funciona em qualquer idioma
+  // da planilha. A URL é montada só com dígitos já validados.
+  var link = SpreadsheetApp.newRichTextValue()
+    .setText('Abrir conversa')
+    .setLinkUrl('https://wa.me/55' + lead.digits)
+    .build();
+  sheet.getRange(row, 4).setRichTextValue(link);
 
   sheet.getRange(row, 5, 1, 5).setNumberFormat('@').setValues([[
     lead.page, lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content
