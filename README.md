@@ -14,6 +14,7 @@ guia-inventario/     LP de captura: PDF "Inventário na prática" em troca de no
 guia-pdf/            código-fonte do PDF (21 páginas, formato celular) — veja abaixo
 apps-script/
   Code.gs            código do Google Apps Script que grava os leads na planilha
+empacotar.sh         gera o .zip da LP pronto para subir na hospedagem (dist/, não versionado)
 ```
 
 Fontes: **Raleway** (títulos) e **Inter** (texto), ambas sem serifa, na LP e no PDF.
@@ -55,8 +56,29 @@ Edite `guia-inventario/config.js`:
 ### 3. Publicar
 
 1. O PDF já está em `guia-inventario/assets/guia-inventario.pdf` (para alterá-lo, veja "Guia em PDF" abaixo).
-2. Publique o repositório em Netlify, Cloudflare Pages, Vercel ou GitHub Pages (sem comando de build, pasta de publicação = **raiz do repositório**, pois as LPs usam os logos da pasta `brand/`). A LP ficará em `seudominio.com/guia-inventario/`.
+2. Gere o pacote e publique (Hostinger logo abaixo; qualquer hospedagem estática serve).
 3. Faça **um cadastro de teste** na página publicada e confira se a linha apareceu na planilha.
+
+#### Hostinger (hospedagem compartilhada / Cloud)
+
+```bash
+./empacotar.sh            # gera dist/guia-inventario.zip
+```
+
+O zip é **autossuficiente** (logos de `brand/` já vão dentro e os caminhos são ajustados), então pode ir para a raiz do domínio, uma subpasta ou um subdomínio.
+
+1. hPanel → **Sites** → seu site → **Gerenciador de Arquivos**.
+2. Abra `public_html` (ou a pasta do subdomínio, se for usar um, ex.: `inventario.seudominio.com.br`). Para usar uma subpasta, crie-a aqui, ex.: `inventario`, e entre nela.
+3. **Upload** do `guia-inventario.zip` → clique com o botão direito → **Extract** (extrair "aqui"). O `index.html` deve ficar **direto** na pasta, não dentro de outra pasta.
+4. Apague o `.zip` depois de extrair.
+5. Em hPanel → **Segurança → SSL**, confirme o SSL ativo e ligue **Forçar HTTPS**.
+6. Abra `https://seudominio.com.br/inventario/` no celular e faça o cadastro de teste.
+
+Observações:
+- Planos do tipo *Website Builder* da Hostinger não têm Gerenciador de Arquivos; use a opção de hospedagem com hPanel (ou o FTP de `Arquivos → Contas FTP`).
+- Se o domínio já roda **WordPress** na raiz, prefira uma **subpasta** ou **subdomínio**: assim nada do site atual é sobrescrito.
+- Se a página abrir antiga depois de atualizar, limpe o cache (hPanel → Avançado → Cache Manager, e o cache do navegador).
+- Alternativas sem servidor próprio: Netlify, Cloudflare Pages, Vercel ou GitHub Pages, publicando a **raiz do repositório** (as LPs leem os logos de `../brand/`).
 
 ### Testar localmente
 
