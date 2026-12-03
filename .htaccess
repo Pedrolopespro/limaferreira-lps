@@ -1,0 +1,17 @@
+# Subdomínio das LPs do Lima Ferreira Advogados (publicado pelo Git da Hostinger).
+# O repositório inteiro é copiado para a pasta do subdomínio; este arquivo decide o que fica visível.
+# Funciona no Apache e no LiteSpeed (Hostinger).
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# O endereço principal abre a LP. A query string (utm_* dos anúncios) é mantida.
+RewriteRule ^$ /guia-inventario/ [R=302,L]
+
+# Arquivos internos não são servidos ao público.
+RewriteRule ^(apps-script|guia-pdf|\.git|\.github)(/|$) - [F,L]
+RewriteRule ^(README\.md|empacotar\.sh|\.gitignore|\.htaccess)$ - [F,L]
+</IfModule>

@@ -78,6 +78,7 @@ Observações:
 - Planos do tipo *Website Builder* da Hostinger não têm Gerenciador de Arquivos; use a opção de hospedagem com hPanel (ou o FTP de `Arquivos → Contas FTP`).
 - Se o domínio já roda **WordPress** na raiz, prefira uma **subpasta** ou **subdomínio**: assim nada do site atual é sobrescrito.
 - Se a página abrir antiga depois de atualizar, limpe o cache (hPanel → Avançado → Cache Manager, e o cache do navegador).
+- **Publicar pelo Git (hPanel → Avançado → Git):** a Hostinger copia o repositório inteiro para a pasta do subdomínio, então a LP abre em `sub.seudominio.com.br/guia-inventario/`. O `.htaccess` da raiz redireciona o endereço principal (mantendo os `utm_*`) e bloqueia `README.md`, `apps-script/`, `guia-pdf/` e `empacotar.sh`. Com a implantação automática ligada, **tudo o que for enviado ao branch conectado vai ao ar** — conecte um branch estável. O `.htaccess` não vai dentro do zip do `empacotar.sh` (que já tem a LP na raiz).
 - Alternativas sem servidor próprio: Netlify, Cloudflare Pages, Vercel ou GitHub Pages, publicando a **raiz do repositório** (as LPs leem os logos de `../brand/`).
 
 ### Testar localmente
